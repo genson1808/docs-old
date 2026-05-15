@@ -1,0 +1,100 @@
+---
+title: Contribution repo guide
+description: Pick the right tscircuit repository for your first contribution.
+---
+
+tscircuit is split across several focused repositories. Use this guide to pick
+the right repo before opening an issue or pull request.
+
+## Start here
+
+- [`tscircuit/tscircuit`](https://github.com/tscircuit/tscircuit) is the
+  main user-facing package. Start here for issues around the public API,
+  examples, and how users create circuits with React and TypeScript.
+- [`tscircuit/docs`](https://github.com/tscircuit/docs) contains current docs,
+  tutorials, and guides. Use it for documentation fixes, missing examples, and
+  contribution guides.
+- [`tscircuit/cli`](https://github.com/tscircuit/cli) provides the local
+  development server and command-line workflow. Use it for `tsci` command
+  behavior, local preview issues, and project scaffolding.
+
+## Core circuit model
+
+- [`tscircuit/core`](https://github.com/tscircuit/core) compiles tscircuit code
+  into Circuit JSON.
+- [`tscircuit/circuit-json`](https://github.com/tscircuit/circuit-json) defines
+  the low-level circuit representation used by renderers, exporters, checks,
+  and converters.
+- [`tscircuit/props`](https://github.com/tscircuit/props) defines component
+  prop types. Use it when a component accepts the wrong props or needs new
+  typed options.
+- [`tscircuit/checks`](https://github.com/tscircuit/checks) contains design rule
+  and validity checks for Circuit JSON.
+
+## Viewers and renderers
+
+- [`tscircuit/pcb-viewer`](https://github.com/tscircuit/pcb-viewer) is the
+  React PCB viewer.
+- [`tscircuit/schematic-viewer`](https://github.com/tscircuit/schematic-viewer)
+  is the React schematic viewer.
+- [`tscircuit/3d-viewer`](https://github.com/tscircuit/3d-viewer) renders 3D
+  board previews.
+- [`tscircuit/circuit-to-svg`](https://github.com/tscircuit/circuit-to-svg)
+  converts Circuit JSON into schematic, PCB, and assembly SVGs.
+- [`tscircuit/circuit-to-canvas`](https://github.com/tscircuit/circuit-to-canvas)
+  draws Circuit JSON to a canvas in Node or browser environments.
+
+## Importers, exporters, and converters
+
+- [`tscircuit/circuit-json-to-gerber`](https://github.com/tscircuit/circuit-json-to-gerber)
+  exports manufacturing Gerber files.
+- [`tscircuit/circuit-json-to-step`](https://github.com/tscircuit/circuit-json-to-step)
+  exports STEP models.
+- [`tscircuit/circuit-json-to-kicad`](https://github.com/tscircuit/circuit-json-to-kicad)
+  converts Circuit JSON to KiCad.
+- [`tscircuit/kicad-to-circuit-json`](https://github.com/tscircuit/kicad-to-circuit-json)
+  imports KiCad projects into Circuit JSON.
+- [`tscircuit/circuit-json-to-tscircuit`](https://github.com/tscircuit/circuit-json-to-tscircuit)
+  converts Circuit JSON back into tscircuit code.
+- [`tscircuit/circuit-json-to-readable-netlist`](https://github.com/tscircuit/circuit-json-to-readable-netlist)
+  creates readable netlists for humans and AI tools.
+
+## Routing and layout
+
+- [`tscircuit/tscircuit-autorouter`](https://github.com/tscircuit/tscircuit-autorouter)
+  is the main PCB autorouter.
+- [`tscircuit/autorouting`](https://github.com/tscircuit/autorouting) contains
+  autorouting experiments and issue-specific routing work.
+- [`tscircuit/schematic-trace-solver`](https://github.com/tscircuit/schematic-trace-solver)
+  handles schematic trace routing and net label placement.
+- [`tscircuit/calculate-packing`](https://github.com/tscircuit/calculate-packing)
+  contains packing and layout algorithms.
+
+## Platform and tooling
+
+- [`tscircuit/tscircuit.com`](https://github.com/tscircuit/tscircuit.com) is
+  the website, playground, and online development environment.
+- [`tscircuit/runframe`](https://github.com/tscircuit/runframe) runs tscircuit
+  code inside a web worker and previews schematics, PCBs, and 3D views.
+- [`tscircuit/eval`](https://github.com/tscircuit/eval) evaluates tscircuit code
+  to Circuit JSON in Node, browser, and worker environments.
+- [`tscircuit/status`](https://github.com/tscircuit/status) tracks service
+  status checks.
+
+## Component and footprint libraries
+
+- [`tscircuit/footprinter`](https://github.com/tscircuit/footprinter) is the
+  footprint DSL and builder.
+- [`tscircuit/easyeda-converter`](https://github.com/tscircuit/easyeda-converter)
+  converts EasyEDA footprint JSON.
+- [`tscircuit/sparkfun-boards`](https://github.com/tscircuit/sparkfun-boards)
+  recreates SparkFun boards in tscircuit.
+- [`tscircuit/jlcsearch`](https://github.com/tscircuit/jlcsearch) searches
+  JLCPCB parts by design constraints.
+
+## Picking an issue
+
+Choose the repo that owns the failing behavior. For example, a broken SVG is
+usually a renderer issue, a wrong Gerber file is an exporter issue, a bad
+component prop belongs in `props` or `core`, and a broken browser workflow
+usually belongs in `tscircuit.com`, `runframe`, or `cli`.
